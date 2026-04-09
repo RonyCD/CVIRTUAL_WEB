@@ -1,0 +1,97 @@
+<div class="card">
+  <h2>Crear Usuario y Cliente</h2>
+
+  <div class="grid mt-3">
+
+    <!-- Datos del Usuario -->
+    <div class="col-12">
+      <h4 class="text-primary">Datos del Usuario</h4>
+      <p-divider></p-divider>
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="nombres">Nombres <span class="text-red-500">*</span></label>
+      <input id="nombres" type="text" pInputText [(ngModel)]="request.nombres" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="apPaterno">Ap. Paterno <span class="text-red-500">*</span></label>
+      <input id="apPaterno" type="text" pInputText [(ngModel)]="request.apPaterno" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="apMaterno">Ap. Materno</label>
+      <input id="apMaterno" type="text" pInputText [(ngModel)]="request.apMaterno" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="username">Username <span class="text-red-500">*</span></label>
+      <input id="username" type="text" pInputText [(ngModel)]="request.username" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="contrasenia">Contraseña <span class="text-red-500">*</span></label>
+      <p-password id="contrasenia" [(ngModel)]="request.contrasenia" [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full"></p-password>
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="correo">Correo <span class="text-red-500">*</span></label>
+      <input id="correo" type="email" pInputText [(ngModel)]="request.correo" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="rol">Rol <span class="text-red-500">*</span></label>
+      <p-dropdown id="rol" [options]="roles" [(ngModel)]="request.idRol" optionLabel="label" optionValue="value" class="w-full" styleClass="w-full"></p-dropdown>
+    </div>
+
+    <!-- Datos del Cliente -->
+    <div class="col-12 mt-3">
+      <h4 class="text-primary">Datos del Cliente</h4>
+      <p-divider></p-divider>
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="ruc">RUC <span class="text-red-500">*</span></label>
+      <input id="ruc" type="text" pInputText [(ngModel)]="request.ruc" class="w-full" maxlength="11" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="nombreComercial">Nombre Comercial <span class="text-red-500">*</span></label>
+      <input id="nombreComercial" type="text" pInputText [(ngModel)]="request.nombreComercial" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="direccion">Dirección</label>
+      <input id="direccion" type="text" pInputText [(ngModel)]="request.direccion" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" type="text" pInputText [(ngModel)]="request.telefono" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="celular1">Celular 1</label>
+      <input id="celular1" type="text" pInputText [(ngModel)]="request.celular1" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="celular2">Celular 2</label>
+      <input id="celular2" type="text" pInputText [(ngModel)]="request.celular2" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="logo">Logo (URL)</label>
+      <input id="logo" type="text" pInputText [(ngModel)]="request.logo" class="w-full" />
+    </div>
+
+  </div>
+
+  <div class="flex justify-content-end gap-2 mt-4">
+    <button pButton label="Cancelar" icon="pi pi-times" class="p-button-secondary" (click)="cancelar()"></button>
+    <button pButton label="Guardar" icon="pi pi-save" [loading]="guardando" (click)="guardar()"></button>
+  </div>
+
+</div>
+
+<p-toast></p-toast>

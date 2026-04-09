@@ -1,0 +1,67 @@
+<div class="card">
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2 class="m-0">Gestión de Usuarios</h2>
+    <button pButton label="Nuevo Usuario" icon="pi pi-plus" (click)="irCrearUsuario()"></button>
+  </div>
+
+  <p-table
+    [value]="usuarios"
+    [loading]="cargando"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 25]"
+    styleClass="p-datatable-striped"
+    responsiveLayout="scroll">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="idUsuario">ID <p-sortIcon field="idUsuario"></p-sortIcon></th>
+        <th pSortableColumn="nombres">Nombres <p-sortIcon field="nombres"></p-sortIcon></th>
+        <th pSortableColumn="apPaterno">Ap. Paterno <p-sortIcon field="apPaterno"></p-sortIcon></th>
+        <th pSortableColumn="apMaterno">Ap. Materno <p-sortIcon field="apMaterno"></p-sortIcon></th>
+        <th pSortableColumn="username">Username <p-sortIcon field="username"></p-sortIcon></th>
+        <th pSortableColumn="correo">Correo <p-sortIcon field="correo"></p-sortIcon></th>
+        <th pSortableColumn="idRol">Rol <p-sortIcon field="idRol"></p-sortIcon></th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-usuario>
+      <tr>
+        <td>{{ usuario.idUsuario }}</td>
+        <td>{{ usuario.nombres }}</td>
+        <td>{{ usuario.apPaterno }}</td>
+        <td>{{ usuario.apMaterno }}</td>
+        <td>{{ usuario.username }}</td>
+        <td>{{ usuario.correo }}</td>
+        <td>{{ usuario.idRol }}</td>
+        <td>
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-warning p-button-sm mr-2"
+            pTooltip="Editar"
+            (click)="irEditarUsuario(usuario.idUsuario)">
+          </button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-danger p-button-sm"
+            pTooltip="Eliminar"
+            (click)="confirmarEliminar(usuario)">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="text-center p-4">No se encontraron usuarios.</td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

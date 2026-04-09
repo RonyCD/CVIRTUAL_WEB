@@ -5,40 +5,26 @@ export const MENU: MenuItem[] = [
         separator: true
     },
     {
-        label: 'Documents',
+        label: 'Administración',
         items: [
             {
-                label: 'New',
-                icon: 'pi pi-plus',
-                shortcut: '⌘+N',
-                command: () => {
-                    alert("New item clicked");
-                }
+                label: 'Usuarios',
+                icon: 'pi pi-users',
+                routerLink: ['/home/admin/usuarios']
             },
             {
-                label: 'Search',
-                icon: 'pi pi-search',
-                shortcut: '⌘+S'
+                label: 'Clientes',
+                icon: 'pi pi-building',
+                routerLink: ['/home/admin/clientes']
             }
         ]
     },
     {
-        label: 'Profile',
+        label: 'Cuenta',
         items: [
             {
-                label: 'Settings',
-                icon: 'pi pi-cog',
-                shortcut: '⌘+O'
-            },
-            {
-                label: 'Messages',
-                icon: 'pi pi-inbox',
-                badge: '2'
-            },
-            {
-                label: 'Logout',
-                icon: 'pi pi-sign-out',
-                shortcut: '⌘+Q'
+                label: 'Cerrar Sesión',
+                icon: 'pi pi-sign-out'
             }
         ]
     }

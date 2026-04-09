@@ -1,0 +1,49 @@
+<div class="card">
+  <h2>Editar Usuario</h2>
+
+  <div *ngIf="cargando" class="flex justify-content-center p-5">
+    <p-progressBar mode="indeterminate" styleClass="w-6"></p-progressBar>
+  </div>
+
+  <div *ngIf="!cargando" class="grid mt-3">
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="nombres">Nombres <span class="text-red-500">*</span></label>
+      <input id="nombres" type="text" pInputText [(ngModel)]="request.nombres" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="apPaterno">Ap. Paterno <span class="text-red-500">*</span></label>
+      <input id="apPaterno" type="text" pInputText [(ngModel)]="request.apPaterno" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="apMaterno">Ap. Materno</label>
+      <input id="apMaterno" type="text" pInputText [(ngModel)]="request.apMaterno" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="username">Username <span class="text-red-500">*</span></label>
+      <input id="username" type="text" pInputText [(ngModel)]="request.username" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="correo">Correo <span class="text-red-500">*</span></label>
+      <input id="correo" type="email" pInputText [(ngModel)]="request.correo" class="w-full" />
+    </div>
+
+    <div class="col-12 md:col-6 lg:col-4 field">
+      <label for="rol">Rol <span class="text-red-500">*</span></label>
+      <p-dropdown id="rol" [options]="roles" [(ngModel)]="request.idRol" optionLabel="label" optionValue="value" styleClass="w-full"></p-dropdown>
+    </div>
+
+  </div>
+
+  <div class="flex justify-content-end gap-2 mt-4">
+    <button pButton label="Cancelar" icon="pi pi-times" class="p-button-secondary" (click)="cancelar()"></button>
+    <button pButton label="Guardar Cambios" icon="pi pi-save" [loading]="guardando" (click)="guardar()"></button>
+  </div>
+
+</div>
+
+<p-toast></p-toast>

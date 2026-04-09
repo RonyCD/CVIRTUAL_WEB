@@ -11,5 +11,15 @@ namespace CVirtual.Application.IServices
     public interface IAdminService
     {
         Task<BaseResponse<RegistrarUsuarioResponse>> CrearUsuarioCliente(RegistrarUsuarioRequest _RequestUsuarioCliente);
+
+        Task<BaseResponse<ICollection<ObtenerUsuarioResponse>>> ObtenerUsuarios();
+        Task<BaseResponse<ObtenerUsuarioResponse>> ObtenerUsuarioPorId(int idUsuario);
+        Task<BaseResponse<bool>> EditarUsuario(EditarUsuarioRequest request);
+        Task<BaseResponse<bool>> EliminarUsuario(int idUsuario);
+
+        Task<BaseResponse<ICollection<ObtenerClienteResponse>>> ObtenerClientes();
+        Task<BaseResponse<ObtenerClienteResponse>> ObtenerClientePorId(int idCliente);
+        Task<BaseResponse<bool>> EditarCliente(EditarClienteRequest request);
+        Task<BaseResponse<bool>> EliminarCliente(int idCliente);
     }
 }

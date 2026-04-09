@@ -1,0 +1,64 @@
+<div class="card">
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2 class="m-0">Gestión de Clientes</h2>
+  </div>
+
+  <p-table
+    [value]="clientes"
+    [loading]="cargando"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 25]"
+    styleClass="p-datatable-striped"
+    responsiveLayout="scroll">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="idCliente">ID <p-sortIcon field="idCliente"></p-sortIcon></th>
+        <th pSortableColumn="nombreComercial">Nombre Comercial <p-sortIcon field="nombreComercial"></p-sortIcon></th>
+        <th pSortableColumn="ruc">RUC <p-sortIcon field="ruc"></p-sortIcon></th>
+        <th pSortableColumn="telefono">Teléfono <p-sortIcon field="telefono"></p-sortIcon></th>
+        <th pSortableColumn="celular1">Celular 1 <p-sortIcon field="celular1"></p-sortIcon></th>
+        <th pSortableColumn="direccion">Dirección <p-sortIcon field="direccion"></p-sortIcon></th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-cliente>
+      <tr>
+        <td>{{ cliente.idCliente }}</td>
+        <td>{{ cliente.nombreComercial }}</td>
+        <td>{{ cliente.ruc }}</td>
+        <td>{{ cliente.telefono }}</td>
+        <td>{{ cliente.celular1 }}</td>
+        <td>{{ cliente.direccion }}</td>
+        <td>
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-warning p-button-sm mr-2"
+            pTooltip="Editar"
+            (click)="irEditarCliente(cliente.idCliente)">
+          </button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-danger p-button-sm"
+            pTooltip="Eliminar"
+            (click)="confirmarEliminar(cliente)">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center p-4">No se encontraron clientes.</td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>
